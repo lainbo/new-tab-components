@@ -10,6 +10,6 @@
     "deploy": "pnpm build && wrangler pages deploy ./dist --project-name new-tab-components --branch main"
   },
   "dependencies": {
-    "vite": "^8.1.3"
+    "vite": "^8.1.7"
   }
 }

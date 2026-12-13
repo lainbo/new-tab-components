@@ -4,7 +4,7 @@
 
 ## 硬约束（改代码前必读）
 
-1. **零运行时依赖**。组件被别人的项目加载，依赖越少加载越快。只允许原生 JS/CSS + 浏览器内置 API（`Intl`、Pointer Events 等），不引入任何 npm 运行时包、字体文件、图标库。唯一的 devDependency 是 Vite。
+1. **零运行时依赖**。组件被别人的项目加载，依赖越少加载越快。只允许原生 JS/CSS + 浏览器内置 API（`Intl`、Pointer Events 等），不引入任何 npm 运行时包、字体文件、图标库。开发依赖仅包含构建工具（Vite、`@cloudflare/vite-plugin`），部署使用本机全局 `cf` 命令行。
 2. **两种目标尺寸**：横向 457×211、正方形 211×211（主力形态）。所有 UI 改动必须在这两种尺寸下都验证，靠 `@container` 查询做分支（阈值 `aspect-ratio < 1.5`）。
 3. **不出现原生滚动条**。原生滚动条一律隐藏，滚动位置用自绘 2px 指示器浮层呈现（见下文）。
 4. **外层卡片圆角 19px**。内层高亮元素圆角 = 19 − 四周留白。当前留白 10px，故内层圆角固定 9px。改留白时必须同步改圆角，保持这个等式。
@@ -76,11 +76,11 @@ currency/           # 汇率组件（目前唯一的路由）
 ## 构建与部署
 
 ```bash
-pnpm dev      # 本地开发
-pnpm build    # 产物在 dist/
-wrangler pages deploy ./dist --project-name new-tab-components --branch main
+pnpm dev      # 本地开发（cf dev）
+pnpm build    # 构建静态资源到 .cloudflare/output/
+pnpm deploy   # 构建并部署到 Cloudflare Workers（cf deploy）
 ```
 
-- Cloudflare Pages 项目 `new-tab-components`，主域名 https://new-tab-components.pages.dev/currency/
-- **手动 CLI 部署**（未绑 Git），改完必须手动 build + deploy
-- 部署后验证：`curl -s https://new-tab-components.pages.dev/currency/ | grep -o 'currency-[^"]*\.js'` 对比本地 dist 里的 hash；CDN 缓存可能延迟几秒
+- Cloudflare Workers（Static Assets）项目 `new-tab-components`，配置文件在 `cloudflare.config.ts`
+- **手动 CLI 部署**，改完必须执行 `pnpm deploy`（由 `cf` 自动构建并发布）
+- 部署后验证：对比线上 `/currency/` 引用的 `currency-*.js` 与本地 `.cloudflare/output/v1/workers/default/assets/assets/` 中的 hash；CDN 缓存可能延迟几秒

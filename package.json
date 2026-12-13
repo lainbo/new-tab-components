@@ -4,12 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host",
-    "build": "vite build",
+    "dev": "cf dev -- --host",
+    "build": "cf build",
     "preview": "vite preview",
-    "deploy": "pnpm build && wrangler pages deploy ./dist --project-name new-tab-components --branch main"
+    "deploy": "cf deploy"
   },
-  "dependencies": {
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
     "vite": "^8.1.7"
   }
 }

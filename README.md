@@ -10,7 +10,7 @@
 
 ## 特点
 
-- 零运行时依赖，纯原生 JS/CSS，唯一 devDependency 是 Vite
+- 零运行时依赖，纯原生 JS/CSS，开发依赖仅包含 Vite 与 `@cloudflare/vite-plugin`（部署使用本机全局 `cf`）
 - 适配横向（457×211）和正方形（211×211）两种卡片尺寸
 
 ## 开发
@@ -18,11 +18,11 @@
 ```bash
 pnpm install
 pnpm dev      # 本地开发
-pnpm build    # 构建到 dist/
+pnpm build    # 构建静态资源到 .cloudflare/output/
 ```
 
 ## 部署
 
 ```bash
-wrangler pages deploy ./dist --project-name new-tab-components --branch main
+pnpm deploy   # 构建并部署到 Cloudflare Workers（Static Assets）
 ```

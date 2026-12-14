@@ -2,7 +2,7 @@
 
 新标签页小组件集合，供主项目通过 iframe 嵌入，每个组件是一个独立路由，以卡片形式呈现。
 
-在线预览：https://new-tab-components.pages.dev
+在线预览：https://new-tab-components.lainbo.dev
 
 ## 组件
 
